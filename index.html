@@ -45,6 +45,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
   --cara-1: #F7F6F3; --cara-2: #ACAFAF; --cara-3: #D7D6D3; --cara-4: #83898C; --halo: visible;
 }
 * { box-sizing: border-box; margin: 0; }
+html { overflow-x: clip; }
 body { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 2rem; background: var(--fondo); }
 /* --u es una unidad del dibujo original, para que símbolo y texto conserven su proporción. */
 h1 { --u: min(calc((100vw - 4rem) / 409), 2.1px); display: flex; align-items: flex-start; gap: calc(34 * var(--u)); }
@@ -74,10 +75,14 @@ main { display: grid; justify-items: center; gap: clamp(3rem, 9vh, 5rem); }
   .estudio { transform: translateX(101.9px); }
 }
 /* Animación: el encendido va en CSS; la luz y las chispas, en el script del final. */
+.simbolo { cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.sueltas, .ascuas { pointer-events: none; }
 .halo, .luz { opacity: 0; pointer-events: none; }
 .halo { visibility: var(--halo); }
+.rescoldo { fill: var(--brasa); opacity: 0; }
 .apagada { fill: var(--cara-3); }
 .suelta.clara { fill: var(--cara-3); }
+.suelta.viva { fill: var(--nucleo); }
 .nucleo { transform-box: fill-box; transform-origin: center; }
 .anima .piedra { animation: foco-piedra 1.7s linear both; }
 .anima .fuego, .anima .nombre, .anima .estudio { animation: foco 1.7s linear both; }
@@ -101,13 +106,19 @@ main { display: grid; justify-items: center; gap: clamp(3rem, 9vh, 5rem); }
 </defs>
 <ellipse class="halo" cx="49" cy="58" rx="62" ry="66" fill="url(#resplandor)"/>
 <g class="sueltas"></g>
+<g class="ascuas"></g>
+<g class="cuerpo">
+<path class="rescoldo" d="M46 22 22 47 28 78 44 92 66 84 78 60 68 36Z"/>
 <g class="piedra">
-<path class="c1" d="M46 22 22 47 40 53Z"/><path class="c2" d="M22 47 28 78 44 92 40 53Z"/><path class="c3" d="M46 22 68 36 78 60 58 54Z"/><path class="c4" d="M78 60 66 84 44 92 58 54Z"/>
 <path class="apagada" d="M46 22 58 54 44 92 40 53Z"/>
-<path class="luz" fill="url(#reflejo)" d="M46 22 22 47 28 78 44 92 66 84 78 60 68 36Z"/>
+<g class="cara"><path class="c1" d="M46 22 22 47 40 53Z"/><path class="luz" fill="url(#reflejo)" d="M46 22 22 47 40 53Z"/></g>
+<g class="cara"><path class="c2" d="M22 47 28 78 44 92 40 53Z"/><path class="luz" fill="url(#reflejo)" d="M22 47 28 78 44 92 40 53Z"/></g>
+<g class="cara"><path class="c3" d="M46 22 68 36 78 60 58 54Z"/><path class="luz" fill="url(#reflejo)" d="M46 22 68 36 78 60 58 54Z"/></g>
+<g class="cara"><path class="c4" d="M78 60 66 84 44 92 58 54Z"/><path class="luz" fill="url(#reflejo)" d="M78 60 66 84 44 92 58 54Z"/></g>
 </g>
 <g class="fuego"><path class="brasa" d="M46 22 58 54 44 92 40 53Z"/><path class="nucleo" d="M47.5 42 53 55 45.5 76 44 54Z"/></g>
-<path class="chispa c3" d="M66 14 71 19 66 25 61 19Z"/><path class="chispa brasa" d="M77 4 80 7.500 77 11 74 7.500Z"/>
+</g>
+<g class="fija"><path class="chispa c3" d="M66 14 71 19 66 25 61 19Z"/></g><g class="fija"><path class="chispa brasa" d="M77 4 80 7.500 77 11 74 7.500Z"/></g>
 </svg>
 <svg class="texto" viewBox="113 27 317 62" aria-hidden="true">
 <path class="nombre" d="M115.68 29.80V62.00H119.59V29.80ZM117.84 33.48H124.42Q127.55 33.48 129.50 34.98Q131.46 36.47 131.46 39.46Q131.46 42.40 129.50 43.92Q127.55 45.44 124.42 45.44H117.84V49.12H124.42Q127.55 49.12 130.01 47.95Q132.47 46.77 133.92 44.59Q135.37 42.40 135.37 39.46Q135.37 36.47 133.92 34.31Q132.47 32.15 130.01 30.97Q127.55 29.80 124.42 29.80H117.84ZM150.97 52.34H167.99L166.61 48.66H152.35ZM159.39 37.07 164.91 50.04 165.28 50.96 169.97 62.00H174.34L159.39 28.19L144.44 62.00H148.81L153.59 50.68L153.96 49.86ZM185.25 29.80V62.00H201.81V58.32H189.16V29.80ZM215.11 62.00H231.35V58.32H215.11ZM215.11 33.48H231.35V29.80H215.11ZM215.11 46.36H230.43V42.68H215.11ZM212.95 29.80V62.00H216.86V29.80ZM268.21 62.00H284.45V58.32H268.21ZM268.21 33.48H284.45V29.80H268.21ZM268.21 46.36H283.53V42.68H268.21ZM266.05 29.80V62.00H269.96V29.80ZM302.81 40.24 313.30 59.01 323.79 40.24 326.18 62.00H330.09L326.18 28.19L313.30 51.51L300.42 28.19L296.51 62.00H300.42ZM345.69 44.98H350.89Q353.79 44.98 355.93 44.15Q358.06 43.32 359.26 41.71Q360.46 40.10 360.46 37.85Q360.46 35.09 359.26 33.32Q358.06 31.55 355.93 30.67Q353.79 29.80 350.89 29.80H342.61V62.00H351.35Q354.48 62.00 356.94 60.97Q359.40 59.93 360.85 57.84Q362.30 55.74 362.30 52.57Q362.30 50.36 361.47 48.75Q360.64 47.14 359.14 46.11Q357.65 45.07 355.67 44.57Q353.69 44.06 351.35 44.06H345.69V46.22H351.35Q352.91 46.22 354.20 46.61Q355.49 47.00 356.43 47.79Q357.37 48.57 357.88 49.72Q358.39 50.87 358.39 52.34Q358.39 54.32 357.49 55.70Q356.59 57.08 355.00 57.81Q353.42 58.55 351.35 58.55H346.52V33.25H350.89Q353.33 33.25 354.94 34.52Q356.55 35.78 356.55 38.08Q356.55 39.60 355.81 40.66Q355.07 41.71 353.79 42.27Q352.50 42.82 350.89 42.82H345.69ZM377.44 62.00H393.68V58.32H377.44ZM377.44 33.48H393.68V29.80H377.44ZM377.44 46.36H392.76V42.68H377.44ZM375.28 29.80V62.00H379.19V29.80ZM413.33 46.13 424.37 62.00H429.20L417.70 46.13ZM407.58 29.80V62.00H411.49V29.80ZM409.74 33.25H416.32Q418.39 33.25 419.97 33.99Q421.56 34.72 422.46 36.10Q423.35 37.48 423.35 39.46Q423.35 41.44 422.46 42.82Q421.56 44.20 419.97 44.93Q418.39 45.67 416.32 45.67H409.74V49.12H416.32Q419.44 49.12 421.90 47.95Q424.37 46.77 425.81 44.59Q427.26 42.40 427.26 39.46Q427.26 36.47 425.81 34.31Q424.37 32.15 421.90 30.97Q419.44 29.80 416.32 29.80H409.74Z"/>
@@ -150,13 +161,15 @@ boton.hidden = false;
 (() => {
   const reducir = matchMedia('(prefers-reduced-motion: reduce)');
   const simbolo = document.querySelector('.simbolo');
-  const [halo, luz, nucleo, sueltas] = ['.halo', '.luz', '.nucleo', '.sueltas'].map(s => simbolo.querySelector(s));
+  const [halo, nucleo, sueltas, ascuas, cuerpo, rescoldo, grieta] = ['.halo', '.nucleo', '.sueltas', '.ascuas', '.cuerpo', '.rescoldo', '.fuego .brasa'].map(s => simbolo.querySelector(s));
   const ENCENDIDO = [[0, 0], [493, 0], [544, .5], [612, .05], [765, .05], [816, .75], [884, .15], [986, .15], [1122, 1.35], [1700, 1]];
   const RUMBO = Math.atan2(-11.5, 11); /* del primer rombo al segundo */
+  const [caras, luces, fijas] = ['.cara', '.luz', '.fija'].map(s => [...simbolo.querySelectorAll(s)]);
+  const SALIDAS = [[-.65, -.76], [-.86, .5], [.66, -.75], [.6, .8]]; /* hacia dónde se abre cada cara */
   const azar = (a, b) => a + Math.random() * (b - a);
   const limite = v => Math.min(1, Math.max(0, v));
   const inicio = performance.now();
-  let chispas = [], lado = 1, impulso = 0, encima = false, calor = 0, siguiente = 1250, antes = inicio, cuadro = 0;
+  let chispas = [], brasas = [], abierta = 0, tibieza = 0, impulso = 0, golpe = -1e4, encima = false, calor = 0, siguiente = 1250, antes = inicio, cuadro = 0;
 
   function tramo(tabla, x) {
     const k = tabla.findIndex(p => p[0] > x);
@@ -164,21 +177,46 @@ boton.hidden = false;
     const [a, b] = [tabla[k - 1], tabla[k]];
     return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]);
   }
-  function soltar(fuerza) {
-    if (chispas.length > 40 || reducir.matches) return;
+  /* Como en un fuego real: a veces salen varias casi juntas y a veces hay una pausa. */
+  function espera() {
+    const n = Math.random();
+    return n < .35 ? azar(40, 200) : n < .8 ? azar(300, 1000) : azar(1200, 2300);
+  }
+  function rombo(grupo, clase) {
     const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     el.setAttribute('d', 'M0-5 4 0 0 5-4 0Z');
-    el.setAttribute('class', 'suelta ' + (Math.random() < .75 ? 'brasa' : 'clara'));
-    sueltas.append(el);
-    lado = -lado; /* alterna los lados, para no tapar los rombos */
-    const giro = RUMBO + lado * azar(0, .14), v = azar(16, 27) * fuerza, borde = lado * azar(6, 11);
-    chispas.push({ el, x: 54 + borde * .84, y: 31 + borde * .54, vx: Math.cos(giro) * v, vy: Math.sin(giro) * v,
-      fase: azar(0, 6), talla: azar(.3, .7), edad: 0, vida: azar(1.8, 3) });
+    el.setAttribute('class', 'suelta ' + clase);
+    grupo.append(el);
+    return el;
+  }
+  function soltar(fuerza) {
+    if (chispas.length > 40 || reducir.matches) return;
+    const el = rombo(sueltas, Math.random() < .75 ? 'brasa' : 'clara');
+    const lado = Math.random() < .5 ? -1 : 1; /* a los lados, para no tapar los rombos */
+    const desvio = (azar(-1, 1) + azar(-1, 1)) * .3, v = azar(11, 31) * fuerza, borde = lado * azar(4, 12);
+    chispas.push({ el, x: 54 + borde * .84, y: 31 + borde * .54, giro: RUMBO + desvio + lado * .08, v,
+      curva: azar(-.35, .35), ritmo: azar(1.5, 5), fase: azar(0, 6), talla: .22 + .55 * Math.random() ** 1.6, edad: 0, vida: azar(1.1, 3.1) });
   }
   function avivar() {
     if (reducir.matches || performance.now() - inicio < 2000) return;
     impulso = 1;
     for (let i = 0; i < 14; i++) setTimeout(soltar, i * 45, azar(1, 2));
+  }
+  /* Al tocar la piedra, la brasa se acomoda como en una fogata: el fuego se alborota y suben ascuas. */
+  function ascua(cae) {
+    if (brasas.length > 70 || reducir.matches) return;
+    const x = cae ? azar(32, 66) : azar(38, 64);
+    brasas.push({ el: rombo(ascuas, Math.random() < .8 ? 'brasa' : 'viva'), cae, x, y: cae ? 84 : 25 + (x < 46 ? (46 - x) * 1.04 : (x - 46) * .64), /* justo detrás del borde */
+      vx: cae ? azar(-5, 5) : azar(-3, 6), vy: cae ? azar(8, 16) : azar(-64, -28), fase: azar(0, 6), giro: azar(1.6, 3.4),
+      talla: cae ? azar(.15, .3) : azar(.26, .72), edad: 0, vida: cae ? azar(.5, .9) : azar(1.2, 2.6) });
+  }
+  function alborotar() {
+    const ahora = performance.now();
+    if (reducir.matches || ahora - inicio < 1200) return;
+    impulso = 1;
+    golpe = ahora;
+    for (let i = 0; i < 24; i++) setTimeout(ascua, 1100 * Math.pow(i / 24, 1.6) + azar(0, 60), false);
+    for (let i = 0; i < 5; i++) setTimeout(ascua, azar(0, 220), true);
   }
   function paso(ahora) {
     const t = ahora - inicio, s = t / 1000, dt = Math.min((ahora - antes) / 1000, .1);
@@ -186,23 +224,54 @@ boton.hidden = false;
     impulso *= Math.exp(-dt * 1.1);
 
     const foco = tramo(ENCENDIDO, t);
-    const ritmo = .5 + .16 * Math.sin(s * 1.9) + .1 * Math.sin(s * 4.7 + 1) + (encima ? .2 : 0) + impulso * .6;
+    const ritmo = .5 + .16 * Math.sin(s * 1.9) + .1 * Math.sin(s * 4.7 + 1) + (encima ? .2 : 0) + impulso * (.5 + .3 * Math.sin(s * 13) * Math.sin(s * 7.3 + 1));
     const firme = limite((t - 1122) / 900);
     const meta = t < 1122 ? foco : foco * (1 - firme) + Math.min(1.2, ritmo) * firme;
     calor = t < 1122 ? meta : calor + (meta - calor) * Math.min(1, dt * 12);
     halo.style.opacity = calor * .6;
-    luz.style.opacity = Math.min(1, calor);
+    for (const luz of luces) luz.style.opacity = Math.min(1, calor);
     nucleo.style.opacity = Math.min(1, .35 + calor * .65);
-    nucleo.style.transform = `scale(${.88 + calor * .24})`;
+    nucleo.style.transform = `scale(${.88 + calor * .24 + abierta * .3})`;
 
-    if (t > siguiente) { soltar(1); siguiente = t + (encima ? azar(120, 320) : azar(350, 900)); }
+    /* Al tocarla, las caras se separan, la grieta se ensancha y se ve el rescoldo; luego todo se acomoda. */
+    const g = (ahora - golpe) / 1000;
+    abierta += ((g < 4 ? Math.exp(-g * 1.7) : 0) - abierta) * Math.min(1, dt * 13);
+    tibieza += ((g > .12 && g < 6 ? Math.exp(-(g - .12) * 1.1) : 0) - tibieza) * Math.min(1, dt * 9);
+    const asiento = g < 2.5 ? 1.6 * Math.exp(-g * 4.5) * Math.sin(g * 13) : 0;
+    cuerpo.setAttribute('transform', `translate(0 ${asiento.toFixed(3)})`);
+    caras.forEach((cara, k) => {
+      const d = abierta * (2.7 + .5 * Math.sin(s * (9 + k * 2.3) + k * 2));
+      cara.setAttribute('transform', `translate(${(SALIDAS[k][0] * d).toFixed(3)} ${(SALIDAS[k][1] * d).toFixed(3)})`);
+    });
+    rescoldo.style.opacity = Math.min(1, abierta * 14);
+    grieta.setAttribute('transform', `translate(48 57) scale(${(1 + abierta * .3).toFixed(4)} ${(1 + abierta * .03).toFixed(4)}) translate(-48 -57)`);
+    /* Los dos rombos suben con el aire caliente, se ponen al rojo y se enfrían al volver. */
+    fijas.forEach((fija, k) => {
+      const d = tibieza * (k ? 9 : 5.5), mece = tibieza * Math.sin(s * (5 + k * 1.7) + k * 2) * 1.6;
+      fija.setAttribute('transform', `translate(${(d * Math.cos(RUMBO) - mece * Math.sin(RUMBO)).toFixed(2)} ${(d * Math.sin(RUMBO) + mece * Math.cos(RUMBO)).toFixed(2)})`);
+      fija.firstElementChild.style.fill = tibieza < .01 ? '' : k ? `color-mix(in srgb, var(--nucleo) ${Math.round(tibieza * 65)}%, var(--brasa))` : `color-mix(in srgb, var(--brasa) ${Math.round(Math.min(1, tibieza * 1.25) * 100)}%, var(--cara-3))`;
+    });
+    brasas = brasas.filter(c => {
+      c.edad += dt;
+      if (c.edad >= c.vida) { c.el.remove(); return false; }
+      const p = c.edad / c.vida;
+      if (c.cae) c.vy += 30 * dt; else c.vy *= 1 - dt * .45;
+      c.x += (c.vx + (c.cae ? 0 : Math.sin(c.edad * c.giro + c.fase) * 11)) * dt;
+      c.y += c.vy * dt;
+      c.el.setAttribute('transform', `translate(${c.x.toFixed(2)} ${c.y.toFixed(2)}) scale(${(c.talla * (1 - p * .6)).toFixed(3)})`);
+      c.el.style.opacity = (1 - p * p) * (.72 + .28 * Math.sin(c.edad * 9 + c.fase));
+      return true;
+    });
+
+    if (t > siguiente) { soltar(1); siguiente = t + espera() * (encima ? .4 : 1); }
     chispas = chispas.filter(c => {
       c.edad += dt;
       if (c.edad >= c.vida) { c.el.remove(); return false; }
-      const p = c.edad / c.vida, vaiven = Math.sin(c.edad * 3 + c.fase) * 2;
-      c.vx *= 1 - dt * .35; c.vy *= 1 - dt * .35;
-      c.x += (c.vx - vaiven * Math.sin(RUMBO)) * dt;
-      c.y += (c.vy + vaiven * Math.cos(RUMBO)) * dt;
+      const p = c.edad / c.vida;
+      c.v *= 1 - dt * .4;
+      c.giro += (c.curva + Math.sin(c.edad * c.ritmo + c.fase) * .7) * dt;
+      c.x += Math.cos(c.giro) * c.v * dt;
+      c.y += Math.sin(c.giro) * c.v * dt;
       c.el.setAttribute('transform', `translate(${c.x.toFixed(2)} ${c.y.toFixed(2)}) scale(${(c.talla * (1 - p * .75)).toFixed(3)})`);
       c.el.style.opacity = 1 - p * p;
       return true;
@@ -213,14 +282,19 @@ boton.hidden = false;
     cancelAnimationFrame(cuadro);
     document.documentElement.classList.toggle('anima', !reducir.matches);
     sueltas.replaceChildren();
+    ascuas.replaceChildren();
     chispas = [];
-    if (reducir.matches) { for (const el of [halo, luz, nucleo]) el.removeAttribute('style'); return; }
+    brasas = [];
+    abierta = tibieza = 0;
+    for (const el of [cuerpo, grieta, ...caras, ...fijas]) el.removeAttribute('transform');
+    for (const fija of fijas) fija.firstElementChild.removeAttribute('style');
+    if (reducir.matches) { for (const el of [halo, nucleo, rescoldo, ...luces]) el.removeAttribute('style'); return; }
     antes = performance.now();
     paso(antes);
   }
   simbolo.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { encima = true; avivar(); } });
   simbolo.addEventListener('pointerleave', () => { encima = false; });
-  simbolo.addEventListener('click', avivar);
+  simbolo.addEventListener('click', alborotar);
   reducir.addEventListener('change', ajustar);
   ajustar();
 })();
