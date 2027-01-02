@@ -1,0 +1,10 @@
+/* Paleta de Pale Ember Studios */
+:root {
+  --niebla: #D7D6D3;   /* superficies y bordes claros */
+  --papel: #F7F6F3;    /* fondo claro, texto sobre oscuro */
+  --pizarra: #3F4A52;  /* texto secundario sobre claro */
+  --tinta: #242A2F;    /* texto sobre claro, superficies sobre oscuro */
+  --carbon: #161517;   /* fondo oscuro */
+  --brasa: #B06B3C;    /* acento de los logos y del modo oscuro */
+  --llama: #B85C1A;    /* color principal del modo claro: botones, iconos y enlaces */
+}
